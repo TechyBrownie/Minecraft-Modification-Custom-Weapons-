@@ -42,7 +42,7 @@ public class MaceItem extends SwordItem {
                       1.0, 0.5F);
     }
   }
-  return super.hrutEnemy(stack, target, attacker);
+  return super.hurtEnemy(stack, target, attacker);
 @Override
   public InteractionResultHolder<IteStack> use(level level, Player player, Interactionhand hand) {
   ItemStack stack = player.getitemInHand(hand);
