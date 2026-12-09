@@ -94,7 +94,7 @@ function openForge(player) {
     .body("Forge one of each weapon per world. Claims are shared by all players and persist with the world.\n\nMaces: 4 Iron Ingots, 2 Sticks, 1 Redstone\nScythes: 3 Iron Ingots, 2 Sticks, 1 Amethyst Shard\nSpears: 2 Iron Ingots, 2 Sticks, 2 Prismarine Shards");
   for (const [id,label] of WEAPONS) {
     const claimed = world.getDynamicProperty(claimKey(id)) === true;
-    form.button((claimed ? "§8[CLAIMED] " : "§a[AVAILABLE] ") + label, "textures/items/" + id);
+    form.button((claimed ? "§8[CLAIMED] " : "§a[AVAILABLE] ") + label, "textures/items/" + id + ".png");
   }
   form.show(player).then(response => {
     if (response.canceled || response.selection === undefined) return;
@@ -106,8 +106,10 @@ function openForge(player) {
   });
 }
 world.afterEvents.playerInteractWithBlock.subscribe(event => {
+  if (event.isFirstEvent === false) return;
   if (event.block.typeId !== "minecraft:smithing_table") return;
-  if (event.itemStack?.typeId !== HAMMER) return;
+  const heldItem = event.beforeItemStack ?? event.itemStack;
+  if (heldItem?.typeId !== HAMMER) return;
   openForge(event.player);
 });
 console.warn("[Arcane Forge] smithing-table interaction registered.");
