@@ -2,24 +2,29 @@
 
 ## Completed in this branch
 - Behavior and resource pack manifests.
-- Shared combat script with item-use abilities, melee passives, cooldowns and a few held-weapon auras.
-- 20 custom item definition JSON files.
-- 20 shaped crafting recipe JSON files.
-- English item-name localization and item atlas entries.
-- 20 original 32×32 pixel-art weapon icon PNGs, one per weapon; atlas entries now point to the custom files.
+- Shared combat script with item-use abilities, melee passives, cooldowns and held-weapon auras.
+- 20 custom weapon item definitions and original 32×32 PNG icons.
+- Arcane Forge Hammer item, shaped recipe, atlas alias and English localization.
+- Smithing Table forge menu using stable `@minecraft/server-ui` 2.3.0.
+- World-persistent one-per-world claim flags and inventory rollback on failed forge transactions.
+- Direct repeatable weapon recipes removed; weapons are awarded through the forge flow.
 
-## In progress / not complete
-- One-per-world crafting: design documented in [CRAFTING_RESTRICTION_DESIGN.md](CRAFTING_RESTRICTION_DESIGN.md). Intended rule is one of each weapon per world, shared across players. Stable approach: Smithing Table interaction, Arcane Forge Hammer, ActionFormData selection, ingredient validation, and world dynamic-property claim flags. The current shaped recipes are still repeatable; the restriction is NOT active yet.
-- Forge hammer item, UI flow, ingredient transaction code, and race-condition handling.
-- Visual review and in-game validation of the generated PNG icons.
-- Runtime testing on retail Bedrock and Marketplace certification checks.
-- Pack icons and .mcaddon/.zip packaging.
+## Forge rules
+- Hold the Arcane Forge Hammer and interact with a Smithing Table.
+- Each of the 20 weapons can be forged once per world, shared across players.
+- Maces cost 4 iron ingots, 2 sticks and 1 redstone.
+- Scythes cost 3 iron ingots, 2 sticks and 1 amethyst shard.
+- Spears cost 2 iron ingots, 2 sticks and 2 prismarine shards.
+- Claims are stored as world dynamic properties and persist across reloads.
+- A session-level pending lock prevents simultaneous attempts for the same weapon.
 
-## API decision
-- The `playerCraftRecipe` after-event is still marked pre-release in Microsoft's stable docs, so it will not be the foundation of the one-per-world restriction.
-- The proposed forge design uses the documented stable `playerInteractWithBlock` event, stable `@minecraft/server-ui` 2.3.0, and world dynamic properties. See the design document for the transaction and multiplayer-safety rules.
+## Remaining / not validated
+- Runtime testing in retail Bedrock is still required, including the smithing-table interaction event, UI display, multiplayer race, inventory rollback and world reload.
+- Verify the hammer icon alias in-game; it currently reuses Thor's Hammer artwork.
+- Pack icons, ZIP/.mcaddon packaging, Marketplace validation and balance work remain.
+- Combat abilities remain prototype approximations; Ban Mace does not ban/kick players.
 
-## Important platform limitations
-- Ban Mace applies in-game debuffs; it does not ban, kick or moderate server players.
-- Current combat effects are prototype approximations, not a balanced final release.
-- Do not publish this development snapshot as Marketplace-ready.
+## API decisions
+- The pre-release `playerCraftRecipe` event is not used.
+- Forge interaction uses `world.afterEvents.playerInteractWithBlock`, `@minecraft/server-ui` 2.3.0 and world dynamic properties.
+- This is a development build, not Marketplace-certified.
