@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "Arcane Weapons - Behavior",
-    "description": "Twenty custom weapons and world-persistent crafting rules.",
+    "description": "Twenty custom weapons with a world-persistent Arcane Forge.",
     "uuid": "b44d0b9c-8a2d-4b73-a221-6f49b9a8b311",
     "version": [
       1,
       0,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         1,
         0,
-        0
+        1
       ]
     },
     {
@@ -32,7 +32,7 @@
       "version": [
         1,
         0,
-        0
+        1
       ],
       "entry": "scripts/main.js"
     }
@@ -41,6 +41,10 @@
     {
       "module_name": "@minecraft/server",
       "version": "2.12.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.3.0"
     },
     {
       "uuid": "f1c5d8a2-6e34-4c91-9b72-0a4e8d6f3c20",
