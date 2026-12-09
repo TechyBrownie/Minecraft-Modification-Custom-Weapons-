@@ -61,6 +61,9 @@
     },
     "frost_spear": {
       "textures": "textures/items/frost_spear"
+    },
+    "arcane_forge_hammer": {
+      "textures": "textures/items/thors_hammer"
     }
   }
 }
