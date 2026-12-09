@@ -23,6 +23,9 @@ Each of the 20 named weapons may be forged once per world, shared by every playe
 - Inventory contents are snapshotted before consumption and restored on an exception.
 - World dynamic properties persist through normal world saves/reloads.
 
+## Static validation update
+All 20 item JSON files parse, all 20 texture files have valid 32×32 PNG headers and distinct Git blobs, and the 20 old weapon recipe files were removed. The interaction handler was tightened to use the before-interaction item, suppress repeat-hold events and specify PNG form icon paths. Runtime behavior remains untested.
+
 ## Important implementation boundary
 The ordinary shaped weapon recipes have been removed so they cannot bypass the world claim. The forge menu is the only intended weapon-forging route. The script uses the stable `playerInteractWithBlock` after-event, `@minecraft/server-ui` 2.3.0, and world dynamic properties. This is code implementation, not in-game verification: retail Bedrock testing is still required.
 
