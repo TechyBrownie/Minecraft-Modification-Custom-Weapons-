@@ -6,15 +6,20 @@
 - 20 custom item definition JSON files.
 - 20 shaped crafting recipe JSON files.
 - English item-name localization and item atlas entries.
+- 20 original 32×32 pixel-art weapon icon PNGs, one per weapon; atlas entries now point to the custom files.
 
-## Not complete / needs validation
-- Custom pixel-art PNG textures: atlas entries currently point to a vanilla placeholder icon.
-- One-craft-per-world: NOT implemented yet. The obvious PlayerCraftRecipe after-event is marked pre-release in the official stable API docs, so it cannot be treated as a stable, Marketplace-safe dependency. A robust stable-only crafting gate needs a different design or a documented experimental option.
-- Exact advanced mechanics: custom ghosts/AI, real flight/elytra, block earthquake/terrain conversion, permanent heart transfer and true armor bypass are not implemented exactly.
-- In-game validation on retail Bedrock and Marketplace certification checks.
+## In progress / not complete
+- One-per-world crafting: design documented in [CRAFTING_RESTRICTION_DESIGN.md](CRAFTING_RESTRICTION_DESIGN.md). Intended rule is one of each weapon per world, shared across players. Stable approach: Smithing Table interaction, Arcane Forge Hammer, ActionFormData selection, ingredient validation, and world dynamic-property claim flags. The current shaped recipes are still repeatable; the restriction is NOT active yet.
+- Forge hammer item, UI flow, ingredient transaction code, and race-condition handling.
+- Visual review and in-game validation of the generated PNG icons.
+- Runtime testing on retail Bedrock and Marketplace certification checks.
 - Pack icons and .mcaddon/.zip packaging.
 
-## Important safety / platform limitations
-- Ban Mace is an in-game debuff/bane effect; it does not ban, kick or moderate server players.
+## API decision
+- The `playerCraftRecipe` after-event is still marked pre-release in Microsoft's stable docs, so it will not be the foundation of the one-per-world restriction.
+- The proposed forge design uses the documented stable `playerInteractWithBlock` event, stable `@minecraft/server-ui` 2.3.0, and world dynamic properties. See the design document for the transaction and multiplayer-safety rules.
+
+## Important platform limitations
+- Ban Mace applies in-game debuffs; it does not ban, kick or moderate server players.
 - Current combat effects are prototype approximations, not a balanced final release.
 - Do not publish this development snapshot as Marketplace-ready.

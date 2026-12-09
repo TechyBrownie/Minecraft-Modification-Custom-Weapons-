@@ -3,64 +3,64 @@
   "texture_name": "atlas.items",
   "texture_data": {
     "blood_mace": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/blood_mace"
     },
     "lifesteal_mace": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/lifesteal_mace"
     },
     "shadow_mace": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/shadow_mace"
     },
     "soul_mace": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/soul_mace"
     },
     "thors_hammer": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/thors_hammer"
     },
     "frost_mace": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/frost_mace"
     },
     "ban_mace": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/ban_mace"
     },
     "satans_scythe": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/satans_scythe"
     },
     "frost_reaper_scythe": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/frost_reaper_scythe"
     },
     "storm_scythe": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/storm_scythe"
     },
     "blood_harvester_scythe": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/blood_harvester_scythe"
     },
     "soulrend_scythe": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/soulrend_scythe"
     },
     "void_scythe": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/void_scythe"
     },
     "totem_scythe": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/totem_scythe"
     },
     "dragon_spear": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/dragon_spear"
     },
     "poseidons_trident": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/poseidons_trident"
     },
     "thunder_spear": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/thunder_spear"
     },
     "void_spear": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/void_spear"
     },
     "soul_spear": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/soul_spear"
     },
     "frost_spear": {
-      "textures": "textures/items/diamond_sword"
+      "textures": "textures/items/frost_spear"
     }
   }
 }
