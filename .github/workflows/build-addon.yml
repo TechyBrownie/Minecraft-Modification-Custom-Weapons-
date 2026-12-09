@@ -1,0 +1,49 @@
+name: Build Bedrock add-on package
+
+on:
+  push:
+    branches:
+      - bedrock-addon-build
+    paths:
+      - 'ArcaneWeapons_BP/**'
+      - 'ArcaneWeapons_RP/**'
+      - '.github/workflows/build-addon.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+        with:
+          ref: bedrock-addon-build
+      - name: Validate pack manifests and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f ArcaneWeapons_BP/manifest.json
+          test -f ArcaneWeapons_RP/manifest.json
+          python3 - <<'PY'
+          import json
+          for path in ("ArcaneWeapons_BP/manifest.json", "ArcaneWeapons_RP/manifest.json"):
+              with open(path, encoding="utf-8") as f:
+                  data = json.load(f)
+              assert data.get("format_version") == 2, f"Unexpected manifest format: {path}"
+              assert data.get("header", {}).get("uuid"), f"Missing header UUID: {path}"
+          print("Both pack manifests are valid JSON and include header UUIDs.")
+          PY
+          mkdir -p dist
+          zip -qr dist/ArcaneWeapons-Test.mcaddon ArcaneWeapons_BP ArcaneWeapons_RP
+          cp dist/ArcaneWeapons-Test.mcaddon dist/ArcaneWeapons-Test.zip
+          unzip -t dist/ArcaneWeapons-Test.mcaddon
+      - name: Upload installable test package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArcaneWeapons-Bedrock-Test-Package
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30
