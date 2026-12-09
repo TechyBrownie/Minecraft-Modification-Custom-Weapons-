@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Arcane Weapons - Resources",
+    "description": "Names and visuals for Arcane Weapons.",
+    "uuid": "f1c5d8a2-6e34-4c91-9b72-0a4e8d6f3c20",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "8d7e6f50-1a2b-4c3d-9e8f-7a6b5c4d3e21",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
