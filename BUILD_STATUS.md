@@ -18,6 +18,9 @@
 - Claims are stored as world dynamic properties and persist across reloads.
 - A session-level pending lock prevents simultaneous attempts for the same weapon.
 
+## Static validation
+See [STATIC_VALIDATION.md](STATIC_VALIDATION.md) for the checks completed and the runtime tests still outstanding.
+
 ## Remaining / not validated
 - Runtime testing in retail Bedrock is still required, including the smithing-table interaction event, UI display, multiplayer race, inventory rollback and world reload.
 - Verify the hammer icon alias in-game; it currently reuses Thor's Hammer artwork.
