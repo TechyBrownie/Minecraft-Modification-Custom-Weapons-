@@ -1,3 +1,4 @@
+import "./forge.js";
 import { world, system, EntityDamageCause } from "@minecraft/server";
 const P="arcane:", IDS=["blood_mace","lifesteal_mace","shadow_mace","soul_mace","thors_hammer","frost_mace","ban_mace","satans_scythe","frost_reaper_scythe","storm_scythe","blood_harvester_scythe","soulrend_scythe","void_scythe","totem_scythe","dragon_spear","poseidons_trident","thunder_spear","void_spear","soul_spear","frost_spear"];
 const cd=new Map(), empowered=new Map();
